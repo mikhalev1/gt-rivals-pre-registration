@@ -349,6 +349,14 @@ a {
   font-size: clamp(34px, 4vw, 54px);
 }
 
+.panel-header h2 {
+  max-width: 100%;
+  font-size: clamp(32px, 3.2vw, 48px);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
 .panel-header p:last-child {
   margin: 12px 0 0;
   color: var(--muted);
@@ -671,6 +679,10 @@ code {
   .signup-panel {
     margin-top: 24px;
     padding: 18px;
+  }
+
+  .panel-header h2 {
+    font-size: clamp(31px, 11vw, 42px);
   }
 
   .steps {
