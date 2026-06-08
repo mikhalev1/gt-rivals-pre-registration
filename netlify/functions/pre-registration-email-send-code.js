@@ -1,12 +1,14 @@
 const {
+  createVerificationToken,
+  generateVerificationCode,
   isValidEmail,
   json,
   methodNotAllowed,
   normalizeEmail,
   normalizeLocale,
   readBody,
+  sendTransactionalEmail,
   serverError,
-  upsertMailchimpMember
 } = require("./lib/mailchimp");
 
 exports.handler = async function handler(event) {
@@ -23,13 +25,16 @@ exports.handler = async function handler(event) {
       return json(400, { error: "invalid_email" });
     }
 
-    const member = await upsertMailchimpMember(email, locale, "pending");
+    const code = generateVerificationCode();
+    const challengeToken = createVerificationToken(email, code, locale);
+
+    await sendTransactionalEmail(email, locale, code);
 
     return json(200, {
-      mode: "double_opt_in",
-      requiresEmailConfirmation: member.status === "pending",
-      verified: member.status === "subscribed",
-      mailchimpStatus: member.status
+      mode: "code",
+      challengeToken,
+      expiresIn: 600,
+      sent: true
     });
   } catch (error) {
     return serverError(error);

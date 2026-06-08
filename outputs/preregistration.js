@@ -436,6 +436,7 @@
   var state = {
     email: "",
     code: "",
+    challengeToken: "",
     resendTimer: 45,
     resendInterval: null
   };
@@ -683,6 +684,7 @@
     return postJson("/pre-registration/email/verify", {
       email: email,
       code: code,
+      challengeToken: state.challengeToken,
       locale: languageMeta[currentLanguage].api
     });
   }
@@ -744,6 +746,7 @@
       .then(function (result) {
         sentEmail.textContent = email;
         codeInput.value = "";
+        state.challengeToken = result.challengeToken || "";
         setMessage(verifyMessage, "", "");
 
         if (result && (result.mode === "double_opt_in" || result.requiresEmailConfirmation)) {
@@ -813,6 +816,7 @@
 
     sendCode(state.email)
       .then(function (result) {
+        state.challengeToken = result.challengeToken || "";
         demoCode.textContent = demoMode ? t("demoNewCode") + result.demoCode : "";
         setMessage(verifyMessage, t("resendOk"), "ok");
         startResendTimer();

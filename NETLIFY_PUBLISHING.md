@@ -35,7 +35,14 @@ MAILCHIMP_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-us21
 MAILCHIMP_AUDIENCE_ID=xxxxxxxxxx
 MAILCHIMP_SERVER_PREFIX=us21
 MAILCHIMP_TAGS=GT Rivals Pre-registration
+MAILCHIMP_TRANSACTIONAL_API_KEY=xxxxxxxxxxxxxxxxxxxx
+MAILCHIMP_FROM_EMAIL=noreply@your-verified-domain.com
+MAILCHIMP_FROM_NAME=GT Rivals
+VERIFY_TOKEN_SECRET=long-random-secret
 ```
+
+`MAILCHIMP_TRANSACTIONAL_API_KEY` is required for the 6-digit email verification code.
+The sender email/domain must be verified in Mailchimp Transactional.
 
 `MAILCHIMP_SERVER_PREFIX` can be omitted if the API key includes the data center suffix like `-us21`.
 
