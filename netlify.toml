@@ -1,0 +1,25 @@
+[build]
+  publish = "outputs"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/pre-registration/email/send-code"
+  to = "/.netlify/functions/pre-registration-email-send-code"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/pre-registration/email/verify"
+  to = "/.netlify/functions/pre-registration-email-verify"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/pre-registration"
+  to = "/preregistration.html"
+  status = 200
+
+[[redirects]]
+  from = "/preregistration"
+  to = "/preregistration.html"
+  status = 200
