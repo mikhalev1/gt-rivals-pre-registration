@@ -3,6 +3,11 @@
   functions = "netlify/functions"
 
 [[redirects]]
+  from = "/"
+  to = "/preregistration.html"
+  status = 200
+
+[[redirects]]
   from = "/pre-registration/email/send-code"
   to = "/.netlify/functions/pre-registration-email-send-code"
   status = 200

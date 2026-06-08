@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GT Rivals - Pre-registration</title>
+    <meta
+      name="description"
+      content="GT Rivals pre-registration: enter your email, verify it, and get launch updates."
+    >
+    <link rel="stylesheet" href="./preregistration.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar" aria-label="Main navigation">
+        <a class="brand" href="https://gt-rivals.com/" aria-label="GT Rivals">
+          <img src="./assets/gt-rivals-logo-compact.png" alt="GT Rivals">
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#registration" data-i18n="navRegistration">Pre-registration</a>
+        </nav>
+        <span class="season-badge" data-i18n="seasonBadge">Pre-launch access</span>
+        <div class="language-switcher" id="language-switcher">
+          <button
+            class="language-trigger"
+            id="language-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+          >
+            <span id="language-current">EN</span>
+            <span class="language-arrow" aria-hidden="true"></span>
+          </button>
+          <ul class="language-menu" id="language-menu" role="listbox">
+            <li><button type="button" data-lang="EN" role="option">EN</button></li>
+            <li><button type="button" data-lang="ES" role="option">ES</button></li>
+            <li><button type="button" data-lang="PT" role="option">PT</button></li>
+            <li><button type="button" data-lang="DE" role="option">DE</button></li>
+            <li><button type="button" data-lang="FR" role="option">FR</button></li>
+            <li><button type="button" data-lang="IT" role="option">IT</button></li>
+            <li><button type="button" data-lang="RU" role="option">RU</button></li>
+            <li><button type="button" data-lang="JA" role="option">JA</button></li>
+            <li><button type="button" data-lang="KO" role="option">KO</button></li>
+            <li><button type="button" data-lang="ZH" role="option">ZH</button></li>
+          </ul>
+        </div>
+      </header>
+
+      <section class="hero" id="registration">
+        <div class="speed-lines" aria-hidden="true"></div>
+        <img class="gt-watermark" src="./assets/gt-rivals-gt-watermark.png" alt="" aria-hidden="true">
+
+        <div class="hero-copy">
+          <img class="hero-logo" src="./assets/gt-rivals-logo-wide.png" alt="GT Rivals">
+          <p class="eyebrow" data-i18n="eyebrow">Pre-registration is open</p>
+          <h1 data-i18n="heroTitle">Take your place on the grid</h1>
+          <p class="lead" data-i18n="lead">
+            Verify your email to receive GT Rivals launch, test, and news updates.
+          </p>
+          <div class="stat-row" aria-label="Participant updates">
+            <span data-i18n-html="statLaunch"><b>01</b> launch email</span>
+            <span data-i18n-html="statTests"><b>02</b> test announcements</span>
+            <span data-i18n-html="statNews"><b>03</b> pre-release news</span>
+          </div>
+        </div>
+
+        <section class="signup-panel" aria-labelledby="form-title">
+          <div class="panel-accent" aria-hidden="true"></div>
+          <div class="panel-header">
+            <p class="kicker" data-i18n="kicker">Email verification</p>
+            <h2 id="form-title" data-i18n="formTitle">Pre-registration</h2>
+            <p data-i18n="formSubtitle">Enter your email and confirm it with the 6-digit code from the message.</p>
+          </div>
+
+          <ol class="steps" aria-label="Registration steps">
+            <li class="step is-active" data-step-indicator="email">Email</li>
+            <li class="step" data-step-indicator="verify" data-i18n="stepCode">Code</li>
+            <li class="step" data-step-indicator="done" data-i18n="stepDone">Done</li>
+          </ol>
+
+          <form class="form-view is-active" id="email-form" novalidate>
+            <label class="field">
+              <span>E-mail</span>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </label>
+
+            <label class="legal-check">
+              <input id="legal" name="legal" type="checkbox" required>
+              <span data-i18n-html="legalHtml">
+                I agree to email processing and receiving GT Rivals updates.
+                Details: <a href="https://digitalracers.com/privacy-policy" target="_blank" rel="noreferrer">privacy policy</a>.
+              </span>
+            </label>
+
+            <p class="form-message" id="email-message" role="alert"></p>
+
+            <button class="primary-btn" type="submit">
+              <span data-i18n="getCode">Get code</span>
+            </button>
+          </form>
+
+          <form class="form-view" id="verify-form" novalidate>
+            <div class="sent-box">
+              <span data-i18n="sentTo">Code sent to</span>
+              <b id="sent-email">email@example.com</b>
+              <button type="button" id="change-email" data-i18n="changeEmail">Change email</button>
+            </div>
+
+            <label class="field">
+              <span data-i18n="codeLabel">Verification code</span>
+              <input
+                id="verification-code"
+                name="verification-code"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                placeholder="000000"
+                required
+              >
+            </label>
+
+            <p class="demo-code" id="demo-code" aria-live="polite"></p>
+            <p class="form-message" id="verify-message" role="alert"></p>
+
+            <div class="button-row">
+              <button class="secondary-btn" type="button" id="resend-code" disabled>
+                <span data-i18n="resendCode">Resend code</span> <span id="resend-timer">45</span>
+              </button>
+              <button class="primary-btn" type="submit">
+                <span data-i18n="confirmCode">Confirm</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="form-view success-view" id="success-view" aria-live="polite">
+            <div class="success-mark" aria-hidden="true"></div>
+            <h2 data-i18n="successTitle">You are on the list</h2>
+            <p data-i18n="successText">
+              Email verified. We will send GT Rivals launch updates and next steps.
+            </p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./preregistration.js"></script>
+  </body>
+</html>
